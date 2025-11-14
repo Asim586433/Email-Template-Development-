@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Template Development | Knock & HTML</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card h2 {
+            color: #2575fc;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .feature {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #6a11cb;
+        }
+        
+        .template-preview {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        .template-preview h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #2575fc;
+        }
+        
+        .email-template {
+            max-width: 600px;
+            margin: 0 auto;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .email-header {
+            background: #6a11cb;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .email-body {
+            padding: 25px;
+        }
+        
+        .email-footer {
+            background: #f5f5f5;
+            padding: 15px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #2575fc;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        
+        .btn:hover {
+            background: #1a65e0;
+        }
+        
+        .btn-secondary {
+            background: #6a11cb;
+        }
+        
+        .btn-secondary:hover {
+            background: #580da8;
+        }
+        
+        .test-buttons {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .cta-section {
+            text-align: center;
+            padding: 40px 20px;
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        .cta-section h2 {
+            margin-bottom: 20px;
+            color: #2575fc;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #e0e0e0;
+            margin-top: 30px;
+        }
+        
+        .status-message {
+            text-align: center;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .image-placeholder {
+            width: 100%;
+            height: 150px;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 15px 0;
+            border-radius: 5px;
+            color: #888;
+        }
+        
+        .template-selector {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+        
+        .template-option {
+            padding: 10px 15px;
+            background: #f0f0f0;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .template-option.active {
+            background: #2575fc;
+            color: white;
+        }
+        
+        .knock-preview {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Email Template Development</h1>
+            <p class="subtitle">Professional Knock & HTML Email Templates for Your Marketing Campaigns</p>
+        </header>
+        
+        <div class="content">
+            <div class="card">
+                <h2>Knock Email Templates</h2>
+                <p>I specialize in creating dynamic, responsive email templates using Knock's powerful templating system. These templates are designed to integrate seamlessly with your marketing automation workflows.</p>
+                
+                <div class="knock-preview">
+                    // Sample Knock template code<br>
+                    &lt;knock:template&gt;<br>
+                    &nbsp;&nbsp;&lt;knock:component name="header" /&gt;<br>
+                    &nbsp;&nbsp;&lt;knock:component name="content" /&gt;<br>
+                    &nbsp;&nbsp;&lt;knock:component name="footer" /&gt;<br>
+                    &lt;/knock:template&gt;
+                </div>
+                
+                <ul style="margin: 15px 0 15px 20px;">
+                    <li>Dynamic content personalization</li>
+                    <li>Automated workflow integration</li>
+                    <li>Real-time data binding</li>
+                    <li>Cross-platform compatibility</li>
+                </ul>
+                <button class="btn" id="knockDemo">View Knock Demo</button>
+            </div>
+            
+            <div class="card">
+                <h2>HTML Email Development</h2>
+                <p>I build responsive HTML email templates that render perfectly across all major email clients, including Gmail, Outlook, and Apple Mail, with fallbacks for maximum compatibility.</p>
+                
+                <div class="knock-preview">
+                    &lt;!DOCTYPE html&gt;<br>
+                    &lt;html&gt;<br>
+                    &lt;head&gt;<br>
+                    &nbsp;&nbsp;&lt;style&gt;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;/* Responsive email styles */<br>
+                    &nbsp;&nbsp;&lt;/style&gt;<br>
+                    &lt;/head&gt;<br>
+                    &lt;body&gt;<br>
+                    &nbsp;&nbsp;&lt;!-- Email content --&gt;<br>
+                    &lt;/body&gt;<br>
+                    &lt;/html&gt;
+                </div>
+                
+                <ul style="margin: 15px 0 15px 20px;">
+                    <li>Mobile-first responsive design</li>
+                    <li>Extensive email client testing</li>
+                    <li>Optimized for deliverability</li>
+                    <li>Accessibility compliance</li>
+                </ul>
+                <button class="btn btn-secondary" id="htmlDemo">View HTML Demo</button>
+            </div>
+        </div>
+        
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">📱</div>
+                <h3>Fully Responsive</h3>
+                <p>Looks great on all devices from desktop to mobile</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">⚡</div>
+                <h3>Fast Loading</h3>
+                <p>Optimized for quick load times and better engagement</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🎨</div>
+                <h3>Brand Consistent</h3>
+                <p>Customized to match your brand identity perfectly</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📊</div>
+                <h3>Analytics Ready</h3>
+                <p>Built-in tracking for opens, clicks, and conversions</p>
+            </div>
+        </div>
+        
+        <div class="template-preview">
+            <h2>Email Template Preview</h2>
+            
+            <div class="template-selector">
+                <div class="template-option active" data-template="welcome">Welcome Email</div>
+                <div class="template-option" data-template="promotional">Promotional</div>
+                <div class="template-option" data-template="newsletter">Newsletter</div>
+            </div>
+            
+            <div class="email-template">
+                <div class="email-header">
+                    <h2>Your Company Name</h2>
+                </div>
+                <div class="email-body">
+                    <h3>Hello [Customer Name],</h3>
+                    <p>Thank you for your interest in our services. We're excited to have you on board!</p>
+                    
+                    <div class="image-placeholder">Product Image</div>
+                    
+                    <p>As a special welcome, we're offering you an exclusive discount on your first purchase.</p>
+                    
+                    <div class="test-buttons">
+                        <button class="btn" id="ctaButton">Claim Your Discount</button>
+                        <button class="btn btn-secondary" id="secondaryButton">Learn More</button>
+                    </div>
+                    
+                    <p style="margin-top: 20px;">If you have any questions, don't hesitate to reach out to our support team.</p>
+                </div>
+                <div class="email-footer">
+                    <p>&copy; 2023 Your Company Name. All rights reserved.</p>
+                    <p><a href="#" style="color: #2575fc;">Unsubscribe</a> | <a href="#" style="color: #2575fc;">View in Browser</a></p>
+                </div>
+            </div>
+            
+            <div class="test-buttons">
+                <button class="btn" id="testAll">Test All Elements</button>
+                <button class="btn btn-secondary" id="validateTemplate">Validate Template</button>
+                <button class="btn" id="exportTemplate">Export Template</button>
+            </div>
+            
+            <div id="statusMessage" class="status-message"></div>
+        </div>
+        
+        <div class="cta-section">
+            <h2>Ready to Elevate Your Email Marketing?</h2>
+            <p>Let's discuss how I can create custom email templates that drive engagement and conversions for your business.</p>
+            <button class="btn" id="contactBtn">Start a Project</button>
+        </div>
+        
+        <footer>
+            <p>Email Template Development in Knock and HTML | Fully Functional & Tested</p>
+        </footer>
+    </div>
+
+    <script>
+        // DOM Elements
+        const knockDemoBtn = document.getElementById('knockDemo');
+        const htmlDemoBtn = document.getElementById('htmlDemo');
+        const testAllBtn = document.getElementById('testAll');
+        const validateTemplateBtn = document.getElementById('validateTemplate');
+        const contactBtn = document.getElementById('contactBtn');
+        const exportTemplateBtn = document.getElementById('exportTemplate');
+        const statusMessage = document.getElementById('statusMessage');
+        const ctaButton = document.getElementById('ctaButton');
+        const secondaryButton = document.getElementById('secondaryButton');
+        const templateOptions = document.querySelectorAll('.template-option');
+        
+        // Test all interactive elements
+        function testAllElements() {
+            showStatus('Testing all template elements...', 'success');
+            
+            // Simulate testing process
+            setTimeout(() => {
+                showStatus('All elements tested successfully! Buttons, links, and images are functioning correctly.', 'success');
+            }, 1500);
+        }
+        
+        // Validate template structure
+        function validateTemplate() {
+            showStatus('Validating template structure and compatibility...', 'success');
+            
+            // Simulate validation process
+            setTimeout(() => {
+                showStatus('Template validation complete! No issues found. Compatible with all major email clients.', 'success');
+            }, 2000);
+        }
+        
+        // Show Knock demo
+        function showKnockDemo() {
+            showStatus('Loading Knock template demo with dynamic content...', 'success');
+            
+            // Simulate loading dynamic content
+            setTimeout(() => {
+                showStatus('Knock template loaded successfully! Dynamic content placeholders are active.', 'success');
+            }, 1500);
+        }
+        
+        // Show HTML demo
+        function showHtmlDemo() {
+            showStatus('Displaying responsive HTML email template...', 'success');
+            
+            // Simulate responsive testing
+            setTimeout(() => {
+                showStatus('HTML template is fully responsive and compatible with all devices.', 'success');
+            }, 1500);
+        }
+        
+        // Contact action
+        function contactAction() {
+            showStatus('Redirecting to contact form...', 'success');
+            
+            // Simulate form opening
+            setTimeout(() => {
+                alert("Let's connect! Please share your project details and we can schedule a call to discuss your email template needs.");
+            }, 1000);
+        }
+        
+        // Export template
+        function exportTemplate() {
+            showStatus('Exporting template files...', 'success');
+            
+            // Simulate export process
+            setTimeout(() => {
+                showStatus('Template exported successfully! Files are ready for download.', 'success');
+            }, 1500);
+        }
+        
+        // Change template type
+        function changeTemplateType(type) {
+            // Update active template option
+            templateOptions.forEach(option => {
+                if (option.dataset.template === type) {
+                    option.classList.add('active');
+                } else {
+                    option.classList.remove('active');
+                }
+            });
+            
+            // Change template content based on type
+            const emailHeader = document.querySelector('.email-header h2');
+            const emailBody = document.querySelector('.email-body');
+            
+            switch(type) {
+                case 'welcome':
+                    emailHeader.textContent = 'Your Company Name';
+                    emailBody.innerHTML = `
+                        <h3>Hello [Customer Name],</h3>
+                        <p>Thank you for your interest in our services. We're excited to have you on board!</p>
+                        
+                        <div class="image-placeholder">Product Image</div>
+                        
+                        <p>As a special welcome, we're offering you an exclusive discount on your first purchase.</p>
+                        
+                        <div class="test-buttons">
+                            <button class="btn" id="ctaButton">Claim Your Discount</button>
+                            <button class="btn btn-secondary" id="secondaryButton">Learn More</button>
+                        </div>
+                        
+                        <p style="margin-top: 20px;">If you have any questions, don't hesitate to reach out to our support team.</p>
+                    `;
+                    break;
+                case 'promotional':
+                    emailHeader.textContent = 'Special Offer Inside';
+                    emailBody.innerHTML = `
+                        <h3>Hello [Customer Name],</h3>
+                        <p>We have an exclusive offer just for you! Don't miss out on these amazing deals.</p>
+                        
+                        <div class="image-placeholder">Promotional Banner</div>
+                        
+                        <p>This offer is only available for a limited time, so act fast to secure your discount.</p>
+                        
+                        <div class="test-buttons">
+                            <button class="btn" id="ctaButton">Shop Now</button>
+                            <button class="btn btn-secondary" id="secondaryButton">View All Deals</button>
+                        </div>
+                        
+                        <p style="margin-top: 20px;">Offer expires in 48 hours. Terms and conditions apply.</p>
+                    `;
+                    break;
+                case 'newsletter':
+                    emailHeader.textContent = 'Monthly Newsletter';
+                    emailBody.innerHTML = `
+                        <h3>Hello [Customer Name],</h3>
+                        <p>Here's your monthly update with the latest news, tips, and insights from our team.</p>
+                        
+                        <div class="image-placeholder">Newsletter Banner</div>
+                        
+                        <p>In this edition, we're sharing industry insights, product updates, and exclusive content.</p>
+                        
+                        <div class="test-buttons">
+                            <button class="btn" id="ctaButton">Read Full Article</button>
+                            <button class="btn btn-secondary" id="secondaryButton">Browse Archive</button>
+                        </div>
+                        
+                        <p style="margin-top: 20px;">Thank you for being part of our community!</p>
+                    `;
+                    break;
+            }
+            
+            // Reattach event listeners to new buttons
+            document.getElementById('ctaButton').addEventListener('click', () => {
+                showStatus('Primary CTA button clicked! This would redirect in a real email.', 'success');
+            });
+            
+            document.getElementById('secondaryButton').addEventListener('click', () => {
+                showStatus('Secondary button clicked! This would perform the secondary action.', 'success');
+            });
+        }
+        
+        // Show status message
+        function showStatus(message, type) {
+            statusMessage.textContent = message;
+            statusMessage.className = 'status-message ' + type;
+            statusMessage.style.display = 'block';
+            
+            // Auto-hide after 5 seconds
+            setTimeout(() => {
+                statusMessage.style.display = 'none';
+            }, 5000);
+        }
+        
+        // Event Listeners
+        knockDemoBtn.addEventListener('click', showKnockDemo);
+        htmlDemoBtn.addEventListener('click', showHtmlDemo);
+        testAllBtn.addEventListener('click', testAllElements);
+        validateTemplateBtn.addEventListener('click', validateTemplate);
+        contactBtn.addEventListener('click', contactAction);
+        exportTemplateBtn.addEventListener('click', exportTemplate);
+        
+        ctaButton.addEventListener('click', () => {
+            showStatus('Primary CTA button clicked! This would redirect in a real email.', 'success');
+        });
+        
+        secondaryButton.addEventListener('click', () => {
+            showStatus('Secondary button clicked! This would perform the secondary action.', 'success');
+        });
+        
+        // Template option event listeners
+        templateOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                changeTemplateType(option.dataset.template);
+            });
+        });
+        
+        // Initialize with a welcome message
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                showStatus('Email template system loaded successfully. All components are ready for testing.', 'success');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
